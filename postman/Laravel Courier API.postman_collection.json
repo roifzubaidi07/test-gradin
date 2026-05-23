@@ -1,0 +1,336 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Laravel Courier API",
+		"description": "REST API untuk master data Kurir (Courier).\n\nImport collection ini ke Postman, lalu pastikan server Laravel berjalan di `http://localhost:8000` (`php artisan serve`).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000"
+		},
+		{
+			"key": "courierId",
+			"value": "1"
+		}
+	],
+	"item": [
+		{
+			"name": "Couriers",
+			"item": [
+				{
+					"name": "List Couriers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers?per_page=15&sort=name&direction=asc",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers"
+							],
+							"query": [
+								{
+									"key": "per_page",
+									"value": "15",
+									"description": "Jumlah item per halaman (default: 15, max: 100)"
+								},
+								{
+									"key": "sort",
+									"value": "name",
+									"description": "name (default) atau registered_at"
+								},
+								{
+									"key": "direction",
+									"value": "asc",
+									"description": "asc (default) atau desc"
+								},
+								{
+									"key": "search",
+									"value": "budi agung",
+									"description": "Multi-token search pada nama (case-insensitive)",
+									"disabled": true
+								},
+								{
+									"key": "level",
+									"value": "2,3",
+									"description": "Filter level kurir (1–5)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Mengambil daftar kurir dengan pagination, sorting, search, dan filter level."
+					},
+					"response": []
+				},
+				{
+					"name": "List Couriers (sort by registered_at)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers?sort=registered_at&direction=desc",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers"
+							],
+							"query": [
+								{
+									"key": "sort",
+									"value": "registered_at"
+								},
+								{
+									"key": "direction",
+									"value": "desc"
+								}
+							]
+						},
+						"description": "Sort berdasarkan tanggal didaftarkan (`created_at`)."
+					},
+					"response": []
+				},
+				{
+					"name": "List Couriers (search)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers?search=budi+agung",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "budi agung"
+								}
+							]
+						},
+						"description": "Pencarian multi-token pada field `name`."
+					},
+					"response": []
+				},
+				{
+					"name": "List Couriers (filter level)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers?level=2,3",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers"
+							],
+							"query": [
+								{
+									"key": "level",
+									"value": "2,3"
+								}
+							]
+						},
+						"description": "Filter kurir berdasarkan level (1–5)."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Courier",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const json = pm.response.json();",
+									"    if (json.id) {",
+									"        pm.collectionVariables.set('courierId', json.id);",
+									"    }",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Budi Santoso\",\n  \"phone\": \"081234567890\",\n  \"email\": \"budi@example.com\",\n  \"level\": 3,\n  \"is_active\": true,\n  \"notes\": \"Kurir aktif\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers"
+							]
+						},
+						"description": "Menambah kurir baru. Response 201 dengan data kurir yang dibuat."
+					},
+					"response": []
+				},
+				{
+					"name": "Show Courier",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers/{{courierId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers",
+								"{{courierId}}"
+							]
+						},
+						"description": "Mengambil detail kurir berdasarkan ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Courier",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Budi Updated\",\n  \"level\": 4\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers/{{courierId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers",
+								"{{courierId}}"
+							]
+						},
+						"description": "Memperbarui data kurir (partial update via PUT)."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Courier (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"is_active\": false,\n  \"notes\": \"Nonaktif sementara\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers/{{courierId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers",
+								"{{courierId}}"
+							]
+						},
+						"description": "Memperbarui sebagian field kurir via PATCH."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Courier",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/couriers/{{courierId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"couriers",
+								"{{courierId}}"
+							]
+						},
+						"description": "Menghapus kurir. Response 204 No Content."
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

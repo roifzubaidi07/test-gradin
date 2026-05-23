@@ -6,7 +6,7 @@ REST API untuk master data Kurir (Courier) tanpa UI. Dibangun dengan Laravel 12.
 
 - PHP 8.2+
 - Composer
-- PostgreSQL (recommended) atau SQLite
+- MySQL 8.0+ (recommended) atau SQLite
 
 ## Installation
 
@@ -16,18 +16,24 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-### Database (PostgreSQL)
+### Database (MySQL)
 
 Buat database `laravel`, lalu sesuaikan `.env`:
 
+```sql
+CREATE DATABASE laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
 ```env
-DB_CONNECTION=pgsql
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
-DB_PORT=5432
+DB_PORT=3306
 DB_DATABASE=laravel
-DB_USERNAME=postgres
+DB_USERNAME=root
 DB_PASSWORD=your_password
 ```
+
+Pastikan ekstensi PHP `pdo_mysql` aktif.
 
 ### Database (SQLite)
 
@@ -78,6 +84,14 @@ php artisan serve
 ```
 
 Base URL: `http://localhost:8000`
+
+## Postman Collection
+
+Import file [`postman/Laravel Courier API.postman_collection.json`](postman/Laravel%20Courier%20API.postman_collection.json) ke Postman:
+
+1. Buka Postman → **Import** → pilih file collection di folder `postman/`
+2. Pastikan variable `baseUrl` = `http://localhost:8000`
+3. Jalankan request **Create Courier** terlebih dahulu; ID kurir otomatis disimpan ke variable `courierId`
 
 ## API Endpoints
 
